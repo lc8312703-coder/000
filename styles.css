@@ -1,0 +1,156 @@
+/* 基础重置：去掉默认边距，让页面更容易控制 */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f5;
+  color: #111;
+}
+
+/* 页面整体居中 */
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  gap: 20px;
+  padding: 32px 16px;
+}
+
+/* 卡片样式：黑白极简 */
+.card {
+  width: min(100%, 720px);
+  background: #fff;
+  border: 1px solid #111;
+  padding: 28px;
+  box-shadow: 8px 8px 0 #111;
+}
+
+.intro {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0 auto 20px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.hint {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* 动态按钮 */
+.pulse-button {
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.pulse-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: #fff;
+  color: #111;
+}
+
+.pulse-button.is-animated {
+  animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #ddd;
+}
+
+.timeline li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.date {
+  font-weight: 700;
+}
+
+.text {
+  color: #333;
+  line-height: 1.7;
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-list a {
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px solid #111;
+  padding-bottom: 2px;
+}
+
+.contact-list a:hover {
+  opacity: 0.7;
+}
+
+/* 手机端适配 */
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
